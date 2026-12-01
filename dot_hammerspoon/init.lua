@@ -3,6 +3,7 @@ hs.loadSpoon("EmmyLua")
 -- require("kitty")
 -- require("close-notifications")
 require("brew")
+require("karabiner-watch")
 -- require("vim-motion")
 
 hs.hotkey.bind({ "cmd", "alt", "ctrl" }, "R", function()
