@@ -102,7 +102,7 @@ display = "main"
 [[workspace]]
 name = "9"
 display = "main"
-apps = ['T3 Code \(Beta\)', "Claude"]   # regex: parentheses escaped
+apps = ['T3 Code \(Beta\)', "Claude", "ChatGPT"]   # regex: parentheses escaped
 
 [[workspace]]
 name = "Workspace 10"
