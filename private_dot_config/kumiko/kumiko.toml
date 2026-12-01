@@ -105,8 +105,8 @@ display = "main"
 apps = ['T3 Code \(Beta\)', "Claude"]   # regex: parentheses escaped
 
 [[workspace]]
-name = "10"
-display = "builtin"
+name = "Workspace 10"
+display = "external"
 
 [hotkeys.bind]
 # Focus (lalt hjkl)
@@ -149,30 +149,33 @@ display = "builtin"
 "alt + fn - j" = "window resize bottom 30 || window resize top 30"
 "alt + fn - k" = "window resize bottom -30 || window resize top -30"
 
-# Move window to workspace (same keys as before)
-"shift + ralt - 1" = "window move 1"
-"shift + ralt - 2" = "window move 2"
-"shift + ralt - 3" = "window move 3"
-"shift + ralt - 4" = "window move 4"
-"shift + ralt - 5" = "window move 5"
-"shift + lalt - 6" = "window move 6"
-"shift + lalt - 7" = "window move 7"
-"shift + lalt - 8" = "window move 8"
-"shift + lalt - 9" = "window move 9"
+# Option+number and Shift+Option+number arrive here as Ctrl+Option(+Shift)+number: Karabiner adds
+# Ctrl (rule "Option+number to Ctrl+Option+number for Kumiko"). macOS drops Option-only hotkeys while
+# an app holds Secure Keyboard Entry; with Ctrl added, kumiko's fallback hotkeys still fire.
+# Move window to workspace
+"ctrl + shift + alt - 1" = "window move 1"
+"ctrl + shift + alt - 2" = "window move 2"
+"ctrl + shift + alt - 3" = "window move 3"
+"ctrl + shift + alt - 4" = "window move 4"
+"ctrl + shift + alt - 5" = "window move 5"
+"ctrl + shift + alt - 6" = "window move 6"
+"ctrl + shift + alt - 7" = "window move 7"
+"ctrl + shift + alt - 8" = "window move 8"
+"ctrl + shift + alt - 9" = "window move 9"
 
 # Focus workspace with option-1..9, the keys macOS "Switch to Desktop" used before; they do nothing
 # once there is one Space per display.
-"alt - 1" = "workspace focus 1"
-"alt - 2" = "workspace focus 2"
-"alt - 3" = "workspace focus 3"
-"alt - 4" = "workspace focus 4"
-"alt - 5" = "workspace focus 5"
-"alt - 6" = "workspace focus 6"
-"alt - 7" = "workspace focus 7"
-"alt - 8" = "workspace focus 8"
-"alt - 9" = "workspace focus 9"
-"alt - 0" = "workspace focus 10"
-"shift + alt - 0" = "window move 10 --focus"
+"ctrl + alt - 1" = "workspace focus 1"
+"ctrl + alt - 2" = "workspace focus 2"
+"ctrl + alt - 3" = "workspace focus 3"
+"ctrl + alt - 4" = "workspace focus 4"
+"ctrl + alt - 5" = "workspace focus 5"
+"ctrl + alt - 6" = "workspace focus 6"
+"ctrl + alt - 7" = "workspace focus 7"
+"ctrl + alt - 8" = "workspace focus 8"
+"ctrl + alt - 9" = "workspace focus 9"
+"ctrl + alt - 0" = "workspace focus 10"
+"ctrl + shift + alt - 0" = "window move 10 --focus"
 
 # Stacks
 "lalt + shift - left" = "window stack west"
