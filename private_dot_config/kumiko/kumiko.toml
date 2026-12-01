@@ -225,4 +225,4 @@ display = "external"
 
 [borders]
 width = 4               # JankyBorders width=8 hides half under the window; kumiko draws all of it outside
-color = "#0a84ff"       # macOS system blue (was JankyBorders green #abff4f)
+color = "#38b6ff"       # bright sky blue (was JankyBorders green #abff4f)
