@@ -178,12 +178,12 @@ display = "external"
 "shift + alt - 0" = "window move 10 --focus"
 
 # Stacks
-"lalt + shift - left" = "window stack west"
-"lalt + shift - down" = "window stack south"
-"lalt + shift - up" = "window stack north"
-"lalt + shift - right" = "window stack east"
-"lalt + shift - [" = "window focus stack-prev"
-"lalt + shift - ]" = "window focus stack-next"
+"shift + alt - left" = "window stack west"
+"shift + alt - down" = "window stack south"
+"shift + alt - up" = "window stack north"
+"shift + alt - right" = "window stack east"
+"shift + alt - [" = "window focus stack-prev"
+"shift + alt - ]" = "window focus stack-next"
 
 # Service keys (were yabai --stop/start/restart-service)
 "fn + ralt - q" = { shell = "~/.bin/wm-switch yabai" }
