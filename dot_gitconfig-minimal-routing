@@ -1,0 +1,12 @@
+# minimalx repos: use the work SSH host (workgit) and the work identity wherever
+# they are cloned, including T3 clones to ~/projects/<repo> with plain
+# github.com addresses. Other repos are untouched. Included from ~/.gitconfig.
+[url "git@workgit:minimalx/"]
+	insteadOf = git@github.com:minimalx/
+	insteadOf = https://github.com/minimalx/
+[includeIf "hasconfig:remote.*.url:git@workgit:minimalx/**"]
+	path = ~/.gitconfig-minimal
+[includeIf "hasconfig:remote.*.url:git@github.com:minimalx/**"]
+	path = ~/.gitconfig-minimal
+[includeIf "hasconfig:remote.*.url:https://github.com/minimalx/**"]
+	path = ~/.gitconfig-minimal

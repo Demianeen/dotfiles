@@ -1,0 +1,4 @@
+# Work identity for minimalx repos. Included by ~/.gitconfig-minimal-routing.
+[user]
+	name = Demian
+	email = demian@minimal.tech
