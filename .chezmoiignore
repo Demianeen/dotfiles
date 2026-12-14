@@ -31,8 +31,9 @@ commitlint.config.ts
 # The Mac mini gets the shared shell, ssh, git, gh and CLI tool files only.
 .bin
 .bin/**
-.local/bin
-.local/bin/**
+# Only .local/bin holds managed files; ignoring .local keeps the mini's folder at mode 700.
+.local
+.local/**
 .config/1Password
 .config/1Password/**
 .config/borders
