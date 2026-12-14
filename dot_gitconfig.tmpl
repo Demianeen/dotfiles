@@ -1,7 +1,7 @@
 [user]
 	name = Feliche-Demian Netliukh
 	email = 51330172+Demianeen@users.noreply.github.com
-	signingKey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMZoqTjeGfPX1oif9+1UCmI+QGWVHq2kJBlEBWtlSGXn
+	signingKey = {{ joinPath .chezmoi.homeDir ".ssh/id_ed25519_github_personal_local" }}
 
 [alias]
 	co = checkout
@@ -12,6 +12,9 @@
 
 [core]
 	autocrlf = input
+{{- if stat (joinPath .chezmoi.homeDir ".config/git/hooks") }}
+	hooksPath = {{ joinPath .chezmoi.homeDir ".config/git/hooks" }}
+{{- end }}
 
 [pull]
 	rebase = true
@@ -34,12 +37,11 @@
 [gpg]
 	format = ssh
 
-[gpg "ssh"]
-	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
-
 [diff]
 	tool = difftastic
+{{- if or (lookPath "difft") (stat "/opt/homebrew/bin/difft") }}
 	external = difft
+{{- end }}
 
 [difftool]
 	prompt = false
@@ -50,5 +52,17 @@
 [pager]
 	difftool = true
 
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+
 [include]
 	path = ~/.gitconfig-minimal-routing
+
+# Per-host values (the CodeRabbit machine id, the Mac mini's editor) live in an
+# untracked ~/.gitconfig-local. Git ignores the include when the file is missing.
+[include]
+	path = ~/.gitconfig-local

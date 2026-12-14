@@ -1,4 +1,10 @@
-Include /Users/demian/.colima/ssh_config
+Include {{ .chezmoi.homeDir }}/.config/colima/ssh_config
+
+Include {{ .chezmoi.homeDir }}/.colima/ssh_config
+{{- if eq .chezmoi.hostname "Mac-mini" }}
+
+Include {{ .chezmoi.homeDir }}/sean-mini-test/colima/ssh_config
+{{- end }}
 
 Host *
     Compression yes
@@ -15,13 +21,15 @@ Host personalgit
     User git
     IdentityAgent none
     IdentityFile ~/.ssh/id_ed25519_github_personal_local
+{{- if ne .chezmoi.hostname "Mac-mini" }}
 
 Host mac-mini
     HostName mac-mini.tail805d9.ts.net
     User demiannet
     IdentityAgent none
-    IdentityFile /Users/demian/.ssh/codex_macmini_ed25519
+    IdentityFile ~/.ssh/codex_macmini_ed25519
     IdentitiesOnly yes
+{{- end }}
 
 Host openclaw-work
     HostName 187.77.182.129
@@ -29,7 +37,7 @@ Host openclaw-work
     IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 
 # Default for plain git@github.com: personal account (Demianeen).
-# Work repos under minimalx/ are rewritten to workgit by ~/.gitconfig-minimal.
+# Work repos under minimalx/ are rewritten to workgit by ~/.gitconfig-minimal-routing.
 Host github.com
     User git
     IdentityAgent none

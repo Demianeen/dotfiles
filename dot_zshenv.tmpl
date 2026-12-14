@@ -2,21 +2,21 @@
 export PATH="/opt/homebrew/bin:$PATH"
 
 # pnpm (standalone install lives outside mise shims)
-export PNPM_HOME="/Users/demian/Library/pnpm"
+export PNPM_HOME="$HOME/Library/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 
 # load mise in any env
-eval "$(mise activate zsh --shims)"
+command -v mise >/dev/null 2>&1 && eval "$(mise activate zsh --shims)"
 
 # Load secrets
 [[ -f "$HOME/.secrets/gemini-api-key" ]] && export GEMINI_API_KEY="$(cat "$HOME/.secrets/gemini-api-key")"
 [[ -f "$HOME/.secrets/gemini-api-key" ]] && export GOOGLE_AI_API_KEY="$(cat "$HOME/.secrets/gemini-api-key")"
 [[ -f "$HOME/.secrets/openai-api-key" ]] && export OPENAI_API_KEY="$(cat "$HOME/.secrets/openai-api-key")"
 
-
+{{ if ne .chezmoi.hostname "Mac-mini" }}
 # sketchybar event sender
 function brew() {
 	command brew "$@"
@@ -25,10 +25,10 @@ function brew() {
 		command sketchybar --trigger brew_update
 	fi
 	if [[ $* =~ "upgrade" ]] then
-		brew bundle dump --force --file=/Users/demian/.local/share/chezmoi/Brewfile
+		brew bundle dump --force --file=$HOME/.local/share/chezmoi/Brewfile
 	fi
 }
-
+{{ end }}
 
 # yazi autocd
 function ya() {
@@ -39,6 +39,7 @@ function ya() {
 	fi
 	rm -f -- "$tmp"
 }
+{{- if ne .chezmoi.hostname "Mac-mini" }}
 
 function wezterm_update_icon() {
 	cd ~/.config/wezterm/icon
@@ -58,3 +59,4 @@ function yabai_sudoers() {
 	echo "demian ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai)) --load-sa" | pbcopy
 	command sudo visudo -f /private/etc/sudoers.d/yabai
 }
+{{- end }}

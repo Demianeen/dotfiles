@@ -1,0 +1,23 @@
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+if [ -d "$HOME/Library/Android/sdk" ]; then
+  export ANDROID_HOME="$HOME/Library/Android/sdk"
+  export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+fi
+{{- if eq .chezmoi.hostname "Mac-mini" }}
+
+# Mac mini: user-installed command-line tools (codex, node links)
+export PATH="$HOME/.local/bin:$PATH"
+
+# Mac mini: Java 17 for Android and Expo builds
+export JAVA_HOME="/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
+export ANDROID_SDK_ROOT="$HOME/Library/Android/sdk"
+export PATH="$JAVA_HOME/bin:$PATH"
+
+# Mac mini: terminal editor, since the mini is used over ssh
+export VISUAL="nvim"
+export EDITOR="nvim"
+
+# Mac mini: rustup
+export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
+{{- end }}

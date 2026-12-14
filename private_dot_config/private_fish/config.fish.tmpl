@@ -5,7 +5,12 @@ set -U fish_greeting
 fish_vi_key_bindings
 
 # Environment variables
+# The Mac mini is reached over ssh, so it edits in the terminal.
+{{ if eq .chezmoi.hostname "Mac-mini" -}}
+set -gx EDITOR nvim
+{{- else -}}
 set -gx EDITOR zed
+{{- end }}
 set -gx VISUAL $EDITOR
 set -gx ALTERNATE_EDITOR code
 set -gx PNPM_HOME "$HOME/.local/share/pnpm"
@@ -15,12 +20,15 @@ set -gx BATDIFF_USE_DELTA true
 fish_add_path --prepend /usr/local/bin
 fish_add_path --prepend /opt/homebrew/bin
 fish_add_path $HOME/.local/share/pnpm
+fish_add_path $HOME/.bun/bin
 
-# Load secrets from ~/.secrets/
-load_secret AIKIDO_API_KEY "$HOME/.secrets/aikido-api-key"
-load_secret GEMINI_API_KEY "$HOME/.secrets/gemini-api-key"
-load_secret GOOGLE_AI_API_KEY "$HOME/.secrets/gemini-api-key"
-load_secret OPENAI_API_KEY "$HOME/.secrets/openai-api-key"
+# Load secrets from ~/.secrets/ (a Mac without the folder has none to load)
+if test -d "$HOME/.secrets"
+    load_secret AIKIDO_API_KEY "$HOME/.secrets/aikido-api-key"
+    load_secret GEMINI_API_KEY "$HOME/.secrets/gemini-api-key"
+    load_secret GOOGLE_AI_API_KEY "$HOME/.secrets/gemini-api-key"
+    load_secret OPENAI_API_KEY "$HOME/.secrets/openai-api-key"
+end
 
 # Shell abbreviations
 abbr -a q exit
@@ -88,18 +96,26 @@ alias ...='cd ../..'
 alias ....='cd ../../..'
 alias .....='cd ../../../..'
 alias l='eza -1 --long --icons --git'
-alias cat='bat'
-alias man='batman'
+if command -q bat
+    alias cat='bat'
 
-# bat help abbreviations (anywhere)
-abbr -a --position anywhere -- -h '-h 2>&1 | bat --language=help --style=plain'
-abbr -a --position anywhere -- --help '--help 2>&1 | bat --language=help --style=plain'
+    # bat help abbreviations (anywhere)
+    abbr -a --position anywhere -- -h '-h 2>&1 | bat --language=help --style=plain'
+    abbr -a --position anywhere -- --help '--help 2>&1 | bat --language=help --style=plain'
+end
+if command -q batman
+    alias man='batman'
+end
 
 # Initialize zoxide
-zoxide init fish | source
+if command -q zoxide
+    zoxide init fish | source
+end
 
 # Initialize direnv
-direnv hook fish | source
+if command -q direnv
+    direnv hook fish | source
+end
 
 # FZF configuration
 set -gx FZF_DEFAULT_COMMAND 'rg --files'
@@ -119,10 +135,26 @@ set -gx FZF_DEFAULT_OPTS "\
 command fzf --fish | source
 
 # Initialize atuin
-atuin init fish | source
+if command -q atuin
+    atuin init fish | source
+end
 
 # Initialize mise (version manager)
-mise activate fish | source
+if command -q mise
+    mise activate fish | source
+end
 
 # Initialize starship prompt
-starship init fish | source
+if command -q starship
+    starship init fish | source
+end
+
+# Hermes Agent — ensure ~/.local/bin is on PATH
+fish_add_path "$HOME/.local/bin"
+
+# pnpm
+set -gx PNPM_HOME "$HOME/.local/share/pnpm"
+if not string match -q -- "$PNPM_HOME/bin" $PATH
+  set -gx PATH "$PNPM_HOME/bin" $PATH
+end
+# pnpm end

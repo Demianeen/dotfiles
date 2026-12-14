@@ -21,3 +21,49 @@ commitlint.config.ts
 .hammerspoon/Spoons/**
 
 .secrets
+
+# Python bytecode from the scripts in .bin
+**/__pycache__
+**/__pycache__/**
+
+{{ if eq .chezmoi.hostname "Mac-mini" -}}
+# Laptop only: window manager, menu bar, terminals, desktop tools and repo docs.
+# The Mac mini gets the shared shell, ssh, git, gh and CLI tool files only.
+.bin
+.bin/**
+.local/bin
+.local/bin/**
+.config/1Password
+.config/1Password/**
+.config/borders
+.config/borders/**
+.config/ghostty
+.config/ghostty/**
+.config/kitty
+.config/kitty/**
+.config/kumiko
+.config/kumiko/**
+.config/sketchybar
+.config/sketchybar/**
+.config/sketchybar-app-font
+.config/sketchybar-app-font/**
+.config/skhd
+.config/skhd/**
+.config/wezterm
+.config/wezterm/**
+.config/yabai
+.config/yabai/**
+.config/fish/functions/brew.fish
+.hammerspoon
+.hammerspoon/**
+.mackup.cfg
+Brewfile
+README.md
+MIGRATION_CHECKLIST.md
+SERVICES_MIGRATION.md
+assets
+assets/**
+install
+# Encrypted: the Mac mini has no age key.
+private.sh
+{{ end -}}

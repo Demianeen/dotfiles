@@ -1,12 +1,16 @@
-# default editor
+# default editor (the Mac mini is reached over ssh, so it edits in the terminal)
+{{ if eq .chezmoi.hostname "Mac-mini" -}}
+export VISUAL='nvim'
+{{- else -}}
 export VISUAL='zed'
+{{- end }}
 export EDITOR="$VISUAL"
 
 export ZSH="$HOME/.oh-my-zsh"
 export XDG_CONFIG_HOME="$HOME/.config"
 
 # pipx
-export PATH="$PATH:/Users/demian/.local/bin"
+export PATH="$PATH:$HOME/.local/bin"
 # scripts
 export PATH="$PATH:$HOME/.bin"
 # Android SDK
@@ -47,7 +51,7 @@ zstyle ':omz:update' mode auto
 # $ZSH/plugins/ or $ZSH_CUSTOM/plugins/
 plugins=(git zsh-syntax-highlighting web-search zsh-autosuggestions docker z mosh gh fzf nx-completion alias-finder kubectl pnpm)
 
-source $ZSH/oh-my-zsh.sh
+[ -f "$ZSH/oh-my-zsh.sh" ] && source "$ZSH/oh-my-zsh.sh"
 
 ## ---aliases-----------------------------------------------------------------------------------------------------------
 
@@ -81,7 +85,7 @@ alias ys='yabai_sudoers'
 ## ---plugins------------------------------------------------------------------------------------------------------------
 
 # 1Password
-source ~/.config/op/plugins.sh
+[ -f ~/.config/op/plugins.sh ] && source ~/.config/op/plugins.sh
 
 # bind fzf-cd-widget to option c on gb keyboard
 bindkey "ç" fzf-cd-widget
@@ -91,16 +95,18 @@ bindkey "ç" fzf-cd-widget
 # gcloud default project
 export CLOUDSDK_CORE_PROJECT=kaiku-platform-dev
 
+{{ if ne .chezmoi.hostname "Mac-mini" -}}
 # gameporting toolkit
 export WINEPREFIX=~/Games
 
-export PNPM_HOME="/Users/demian/Library/pnpm"
+{{ end -}}
+export PNPM_HOME="$HOME/Library/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 
-eval "$(zoxide init zsh --hook pwd)"
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh --hook pwd)"
 
 # alias-finder
 # In order to clarify, let's say alias a=abc has source 'abc' and destination 'a'.
@@ -112,18 +118,21 @@ zstyle ':omz:plugins:alias-finder' longer yes
 zstyle ':omz:plugins:alias-finder' exact yes
 zstyle ':omz:plugins:alias-finder' cheaper yes
 
-source $ZSH/custom/plugins/zsh-syntax-highlighting/themes/catppuccin_frappe-zsh-syntax-highlighting.zsh
+[ -f "$ZSH/custom/plugins/zsh-syntax-highlighting/themes/catppuccin_frappe-zsh-syntax-highlighting.zsh" ] && source "$ZSH/custom/plugins/zsh-syntax-highlighting/themes/catppuccin_frappe-zsh-syntax-highlighting.zsh"
 
-eval "$(starship init zsh)"
+command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
 
 # mise (version manager)
-eval "$(mise activate zsh)"
+command -v mise >/dev/null 2>&1 && eval "$(mise activate zsh)"
 
 # pnpm
-export PNPM_HOME="/Users/demian/Library/pnpm"
+export PNPM_HOME="$HOME/Library/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 
-eval "$(direnv hook zsh)"
+command -v direnv >/dev/null 2>&1 && eval "$(direnv hook zsh)"
+
+# bun completions
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
