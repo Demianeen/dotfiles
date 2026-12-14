@@ -7,4 +7,6 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 
-command -v mise >/dev/null 2>&1 && eval "$(mise activate bash --shims)"
+if command -v mise >/dev/null 2>&1; then
+  eval "$(mise activate bash --shims)"
+fi

@@ -9,7 +9,9 @@ case ":$PATH:" in
 esac
 
 # load mise in any env
-command -v mise >/dev/null 2>&1 && eval "$(mise activate zsh --shims)"
+if command -v mise >/dev/null 2>&1; then
+  eval "$(mise activate zsh --shims)"
+fi
 
 # Load secrets
 [[ -f "$HOME/.secrets/gemini-api-key" ]] && export GEMINI_API_KEY="$(cat "$HOME/.secrets/gemini-api-key")"
