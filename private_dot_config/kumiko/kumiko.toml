@@ -65,7 +65,7 @@ manage = true
 name = "1"
 display = "main"
 apps = ["Ghostty"]
-default = true
+# No `default = true`: a window of an app no workspace names opens where you are.
 
 [[workspace]]
 name = "2"
