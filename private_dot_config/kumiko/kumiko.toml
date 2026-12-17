@@ -7,6 +7,7 @@
 manage = true
 gap = 8         # yabai window_gap 8
 padding = 4     # yabai top/bottom/left/right_padding 4
+hide_apps = false  # Cmd+H-style hiding left Dia blank for seconds after switching back to it
 # Not available in kumiko: auto_balance, mouse_follows_focus, mouse_modifier (fn-drag move/resize).
 # shadows/float_on_top need SIP off; SIP is on, so they stay at their defaults.
 
