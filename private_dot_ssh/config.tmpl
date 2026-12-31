@@ -43,10 +43,11 @@ Host github.com
     IdentityAgent none
     IdentityFile ~/.ssh/id_ed25519_github_personal_local
     IdentitiesOnly yes
-{{ if eq .chezmoi.hostname "Mac-mini" -}}
-{{- $local := joinPath .chezmoi.homeDir ".ssh/config.local" -}}
 {{- $managed := joinPath .chezmoi.homeDir "projects/ai-setup/config/ssh-hosts.tmpl" -}}
 {{- $hosts := "" -}}
 {{- if stat $managed }}{{ $hosts = includeTemplate $managed . }}{{ $hosts }}{{ end -}}
-{{- if stat $local }}{{ include $local | trimPrefix $hosts }}{{ end -}}
+{{ if eq .chezmoi.hostname "Mac-mini" -}}
+{{- $local := joinPath .chezmoi.homeDir ".ssh/config.local" -}}
+{{- $legacy := replace (printf "_%s" .chezmoi.hostname) "" $hosts -}}
+{{- if stat $local }}{{ include $local | trimPrefix $hosts | trimPrefix $legacy }}{{ end -}}
 {{- end }}
